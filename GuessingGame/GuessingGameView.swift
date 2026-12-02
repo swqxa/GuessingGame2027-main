@@ -229,7 +229,7 @@ struct GuessingGameView: View {
                 if bestScore > 0 {
                     HStack {
                         Image(systemName: "trophy.fill")
-                        Text("Best Score (\(difficulty.title)): \(bestScore) guesses")
+                        Text("Best Score (\(difficulty.title)): \(bestScore) \(guessWord(for: bestScore))")
                     }
                     .foregroundStyle(Color.orange)
                 }
@@ -290,7 +290,7 @@ struct GuessingGameView: View {
 
             if bestScore == 0 || guessCount < bestScore {
                 saveBestScore(guessCount)
-                message = "New record! You found \(secretNumber) in \(guessCount) guesses."
+                message = "New record! You found \(secretNumber) in \(guessCount) \(guessWord(for: guessCount))."
             } else {
                 message = "Yes! My number is \(secretNumber)."
             }
@@ -318,6 +318,15 @@ struct GuessingGameView: View {
             messageSymbol = "xmark.octagon.fill"
             messageColor = Color.gray
             gameIsOver = true
+        }
+    }
+
+    // Returns "guess" for 1 and "guesses" for any other number.
+    func guessWord(for count: Int) -> String {
+        if count == 1 {
+            return "guess"
+        } else {
+            return "guesses"
         }
     }
 
